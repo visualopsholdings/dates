@@ -10,6 +10,12 @@
 #   https://github.com/visualopsholdings/dates
 
 cmake_minimum_required(VERSION 3.5)
+
+if(NOT DEFINED CMAKE_TOOLCHAIN_FILE AND DEFINED ENV{VCPKG_ROOT})
+  set(CMAKE_TOOLCHAIN_FILE "$ENV{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake"
+      CACHE STRING "vcpkg toolchain file")
+endif()
+
 cmake_policy(SET CMP0167 NEW) # Boost
 cmake_policy(SET CMP0169 OLD) # FetchContent
 
