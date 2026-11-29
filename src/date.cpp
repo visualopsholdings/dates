@@ -64,22 +64,22 @@ string Date::getFutureTime(int64_t now, int hours) {
 
 }
 
-tm Date::getTM(int64_t t, int *ms) const {
+tm *Date::getTM(int64_t t, int *ms) const {
 
   time_t tnum = t / 1000;
   if (ms) {
     *ms = t - (tnum * 1000);
   }
-  return _gm ? *gmtime(&tnum) : *localtime(&tnum);
-  
+  return _gm ? gmtime(&tnum) : localtime(&tnum);
+   
 }
 
-int64_t Date::putTM(tm *tm, int *ms) {
+int64_t Date::putTM(tm *tm, int ms) {
 
   auto t = _gm ? timegm(tm) : timelocal(tm);
 //  L_TRACE("t: " << t);
   
-  return (t * 1000) + (ms ? *ms : 0);
+  return (t * 1000) + ms;
 
 }
 
@@ -110,7 +110,7 @@ string Date::toISODate(int64_t t) const {
 
   int ms;
   auto tm = getTM(t, &ms);
-  return toISODate(&tm, ms);
+  return toISODate(tm, ms);
   
 }
 
@@ -246,11 +246,11 @@ int64_t Date::getStartOfDay(int64_t t) {
 
   int ms;
   auto tm = getTM(t, &ms);
-  tm.tm_hour = 0;
-  tm.tm_min = 0;
-  tm.tm_sec = 0;
+  tm->tm_hour = 0;
+  tm->tm_min = 0;
+  tm->tm_sec = 0;
   ms = 0;
-  return putTM(&tm, &ms);
+  return putTM(tm, ms);
   
 }
 
@@ -272,9 +272,9 @@ int64_t Date::getStartOfMinute(int64_t t) {
 
   int ms;
   auto tm = getTM(t, &ms);
-  tm.tm_sec = 0;
+  tm->tm_sec = 0;
   ms = 0;
-  return putTM(&tm, &ms);
+  return putTM(tm, ms);
   
 }
 
@@ -282,10 +282,10 @@ int64_t Date::getStartOfHour(int64_t t) {
 
   int ms;
   auto tm = getTM(t, &ms);
-  tm.tm_min = 0;
-  tm.tm_sec = 0;
+  tm->tm_min = 0;
+  tm->tm_sec = 0;
   ms = 0;
-  return putTM(&tm, &ms);
+  return putTM(tm, ms);
   
 }
 
@@ -293,12 +293,12 @@ int64_t Date::getStartOfMonth(int64_t t) {
 
   int ms;
   auto tm = getTM(t, &ms);
-  tm.tm_hour = 0;
-  tm.tm_min = 0;
-  tm.tm_sec = 0;
-  tm.tm_mday = 1;
+  tm->tm_hour = 0;
+  tm->tm_min = 0;
+  tm->tm_sec = 0;
+  tm->tm_mday = 1;
   ms = 0;
-  return putTM(&tm, &ms);
+  return putTM(tm, ms);
   
 }
 
@@ -306,8 +306,8 @@ int64_t Date::addMonth(int64_t t, int count) {
 
   int ms;
   auto tm = getTM(t, &ms);
-  tm.tm_mon += count;
-  return putTM(&tm, &ms);
+  tm->tm_mon += count;
+  return putTM(tm, ms);
   
 }
 
@@ -315,8 +315,8 @@ int64_t Date::prevMonth(int64_t t, int count) {
 
   int ms;
   auto tm = getTM(t, &ms);
-  tm.tm_mon -= count;
-  return putTM(&tm, &ms);
+  tm->tm_mon -= count;
+  return putTM(tm, ms);
   
 }
 
@@ -324,7 +324,7 @@ int Date::getMonthNum(int64_t t) {
 
   int ms;
   auto tm = getTM(t, &ms);
-  return tm.tm_mon;
+  return tm->tm_mon;
   
 }
 
@@ -332,7 +332,7 @@ int Date::getDayNum(int64_t t) {
 
   int ms;
   auto tm = getTM(t, &ms);
-  return tm.tm_mday;
+  return tm->tm_mday;
   
 }
 
@@ -340,7 +340,7 @@ int Date::getWeekDayNum(int64_t t) {
 
   int ms;
   auto tm = getTM(t, &ms);
-  return tm.tm_wday;
+  return tm->tm_wday;
   
 }
 
@@ -348,13 +348,13 @@ int64_t Date::getStartOfYear(int64_t t) {
 
   int ms;
   auto tm = getTM(t, &ms);
-  tm.tm_hour = 0;
-  tm.tm_min = 0;
-  tm.tm_sec = 0;
-  tm.tm_mon = 0;
-  tm.tm_mday = 1;
+  tm->tm_hour = 0;
+  tm->tm_min = 0;
+  tm->tm_sec = 0;
+  tm->tm_mon = 0;
+  tm->tm_mday = 1;
   ms = 0;
-  return putTM(&tm, &ms);
+  return putTM(tm, ms);
   
 }
 
@@ -362,8 +362,8 @@ int64_t Date::addYear(int64_t t, int count) {
 
   int ms;
   auto tm = getTM(t, &ms);
-  tm.tm_year += count;
-  return putTM(&tm, &ms);
+  tm->tm_year += count;
+  return putTM(tm, ms);
   
 }
 
@@ -371,8 +371,8 @@ int64_t Date::prevYear(int64_t t, int count) {
 
   int ms;
   auto tm = getTM(t, &ms);
-  tm.tm_year -= count;
-  return putTM(&tm, &ms);
+  tm->tm_year -= count;
+  return putTM(tm, ms);
   
 }
 
@@ -380,7 +380,7 @@ int Date::getYearNum(int64_t t) {
 
   int ms;
   auto tm = getTM(t, &ms);
-  return tm.tm_year + 1900;
+  return tm->tm_year + 1900;
   
 }
 
@@ -388,8 +388,8 @@ int64_t Date::addDay(int64_t t, int count) {
 
   int ms;
   auto tm = getTM(t, &ms);
-  tm.tm_mday += count;
-  return putTM(&tm, &ms);
+  tm->tm_mday += count;
+  return putTM(tm, ms);
   
 }
 
@@ -397,8 +397,8 @@ int64_t Date::prevDay(int64_t t, int count) {
 
   int ms;
   auto tm = getTM(t, &ms);
-  tm.tm_mday -= count;
-  return putTM(&tm, &ms);
+  tm->tm_mday -= count;
+  return putTM(tm, ms);
   
 }
 
@@ -406,8 +406,8 @@ int64_t Date::addHour(int64_t t, int count) {
 
   int ms;
   auto tm = getTM(t, &ms);
-  tm.tm_hour += count;
-  return putTM(&tm, &ms);
+  tm->tm_hour += count;
+  return putTM(tm, ms);
   
 }
 
@@ -415,8 +415,8 @@ int64_t Date::prevHour(int64_t t, int count) {
 
   int ms;
   auto tm = getTM(t, &ms);
-  tm.tm_hour -= count;
-  return putTM(&tm, &ms);
+  tm->tm_hour -= count;
+  return putTM(tm, ms);
   
 }
 
@@ -424,7 +424,7 @@ int Date::getHourNum(int64_t t) {
 
   int ms;
   auto tm = getTM(t, &ms);
-  return tm.tm_hour;
+  return tm->tm_hour;
   
 }
 
@@ -433,17 +433,17 @@ int64_t Date::getStartOfCentury(int64_t t) {
   int ms;
   auto tm = getTM(t, &ms);
   
-  int full_year = tm.tm_year + 1900;   // tm_year is years since 1900
+  int full_year = tm->tm_year + 1900;   // tm_year is years since 1900
   int century_start_year = (full_year / 100) * 100;  // round down to nearest 100
-  tm.tm_year = century_start_year - 1900;
-  tm.tm_mon  = 0;
-  tm.tm_mday = 1;
-  tm.tm_hour = 0;
-  tm.tm_min  = 0;
-  tm.tm_sec  = 0;
+  tm->tm_year = century_start_year - 1900;
+  tm->tm_mon  = 0;
+  tm->tm_mday = 1;
+  tm->tm_hour = 0;
+  tm->tm_min  = 0;
+  tm->tm_sec  = 0;
   
   ms = 0;
-  return putTM(&tm, &ms);
+  return putTM(tm, ms);
   
 }
 
@@ -451,8 +451,8 @@ int64_t Date::addCentury(int64_t t, int count) {
 
   int ms;
   auto tm = getTM(t, &ms);
-  tm.tm_year += 100 * count;
-  return putTM(&tm, &ms);
+  tm->tm_year += 100 * count;
+  return putTM(tm, ms);
   
 }
 
@@ -460,8 +460,8 @@ int64_t Date::prevCentury(int64_t t, int count) {
 
   int ms;
   auto tm = getTM(t, &ms);
-  tm.tm_year -= 100 * count;
-  return putTM(&tm, &ms);
+  tm->tm_year -= 100 * count;
+  return putTM(tm, ms);
   
 }
 
@@ -469,7 +469,7 @@ int Date::getCenturyNum(int64_t t) {
 
   int ms;
   auto tm = getTM(t, &ms);
-  int full_year = tm.tm_year + 1900;
+  int full_year = tm->tm_year + 1900;
   return (full_year - 1) / 100 + 1;
   
 }
@@ -479,18 +479,18 @@ int64_t Date::getStartOfMillenia(int64_t t) {
   int ms;
   auto tm = getTM(t, &ms);
   
-  int full_year = tm.tm_year + 1900;
+  int full_year = tm->tm_year + 1900;
   int millennium_start_year = (full_year / 1000) * 1000;  // round down to nearest 1000
 
-  tm.tm_year = millennium_start_year - 1900;
-  tm.tm_mon  = 0;
-  tm.tm_mday = 1;
-  tm.tm_hour = 0;
-  tm.tm_min  = 0;
-  tm.tm_sec  = 0;
+  tm->tm_year = millennium_start_year - 1900;
+  tm->tm_mon  = 0;
+  tm->tm_mday = 1;
+  tm->tm_hour = 0;
+  tm->tm_min  = 0;
+  tm->tm_sec  = 0;
     
   ms = 0;
-  return putTM(&tm, &ms);
+  return putTM(tm, ms);
   
 }
 
@@ -498,8 +498,8 @@ int64_t Date::addMillenia(int64_t t, int count) {
 
   int ms;
   auto tm = getTM(t, &ms);
-  tm.tm_year += 1000 * count;
-  return putTM(&tm, &ms);
+  tm->tm_year += 1000 * count;
+  return putTM(tm, ms);
   
 }
 
@@ -507,8 +507,8 @@ int64_t Date::prevMillenia(int64_t t, int count) {
 
   int ms;
   auto tm = getTM(t, &ms);
-  tm.tm_year -= 1000 * count;
-  return putTM(&tm, &ms);
+  tm->tm_year -= 1000 * count;
+  return putTM(tm, ms);
   
 }
 
@@ -516,7 +516,7 @@ int Date::getMilleniaNum(int64_t t) {
 
   int ms;
   auto tm = getTM(t, &ms);
-  int full_year = tm.tm_year + 1900;
+  int full_year = tm->tm_year + 1900;
   return (full_year - 1) / 1000 + 1; ;
   
 }
@@ -525,12 +525,12 @@ int64_t Date::getStartOfWeek(int64_t t) {
 
   int ms;
   auto tm = getTM(t, &ms);
-  tm.tm_mday -= tm.tm_wday;   // tm_wday: 0 = Sunday, ..., 6 = Saturday
-  tm.tm_hour = 0;
-  tm.tm_min  = 0;
-  tm.tm_sec  = 0;
+  tm->tm_mday -= tm->tm_wday;   // tm_wday: 0 = Sunday, ..., 6 = Saturday
+  tm->tm_hour = 0;
+  tm->tm_min  = 0;
+  tm->tm_sec  = 0;
   ms = 0;
-  return putTM(&tm, &ms);
+  return putTM(tm, ms);
   
 }
 
@@ -538,8 +538,8 @@ int64_t Date::addWeek(int64_t t, int count) {
 
   int ms;
   auto tm = getTM(t, &ms);
-  tm.tm_mday += 7 * count;
-  return putTM(&tm, &ms);
+  tm->tm_mday += 7 * count;
+  return putTM(tm, ms);
   
 }
 
@@ -547,8 +547,8 @@ int64_t Date::prevWeek(int64_t t, int count) {
 
   int ms;
   auto tm = getTM(t, &ms);
-  tm.tm_mday -= 7 * count;
-  return putTM(&tm, &ms);
+  tm->tm_mday -= 7 * count;
+  return putTM(tm, ms);
   
 }
 
@@ -557,8 +557,8 @@ string Date::getTime(int64_t t) {
   int ms;
   auto tm = getTM(t, &ms);
   stringstream ss;
-  ss << setfill('0') << setw(2) << tm.tm_hour << ":" <<
-    setfill('0') << setw(2) << tm.tm_min;
+  ss << setfill('0') << setw(2) << tm->tm_hour << ":" <<
+    setfill('0') << setw(2) << tm->tm_min;
   
   return ss.str();
   
@@ -569,7 +569,7 @@ string Date::getSeconds(int64_t t) {
   int ms;
   auto tm = getTM(t, &ms);
   stringstream ss;
-  ss << setfill('0') << setw(2) << tm.tm_sec;
+  ss << setfill('0') << setw(2) << tm->tm_sec;
   
   return ss.str();
   
@@ -580,7 +580,7 @@ string Date::getMinutes(int64_t t) {
   int ms;
   auto tm = getTM(t, &ms);
   stringstream ss;
-  ss << setfill('0') << setw(2) << tm.tm_min;
+  ss << setfill('0') << setw(2) << tm->tm_min;
   
   return ss.str();
   
@@ -591,18 +591,18 @@ int64_t Date::getStartOfDecade(int64_t t) {
   int ms;
   auto tm = getTM(t, &ms);
   
-  int full_year = tm.tm_year + 1900;
+  int full_year = tm->tm_year + 1900;
   int decade_start_year = (full_year / 10) * 10;   // round down to nearest 10
 
-  tm.tm_year = decade_start_year - 1900;
-  tm.tm_mon  = 0;
-  tm.tm_mday = 1;
-  tm.tm_hour = 0;
-  tm.tm_min  = 0;
-  tm.tm_sec  = 0;
+  tm->tm_year = decade_start_year - 1900;
+  tm->tm_mon  = 0;
+  tm->tm_mday = 1;
+  tm->tm_hour = 0;
+  tm->tm_min  = 0;
+  tm->tm_sec  = 0;
     
   ms = 0;
-  return putTM(&tm, &ms);
+  return putTM(tm, ms);
   
 }
 
@@ -610,8 +610,8 @@ int64_t Date::addMinute(int64_t t, int count) {
 
   int ms;
   auto tm = getTM(t, &ms);
-  tm.tm_min += count;
-  return putTM(&tm, &ms);
+  tm->tm_min += count;
+  return putTM(tm, ms);
 
 }
 
@@ -619,8 +619,8 @@ int64_t Date::prevMinute(int64_t t, int count) {
 
   int ms;
   auto tm = getTM(t, &ms);
-  tm.tm_min -= count;
-  return putTM(&tm, &ms);
+  tm->tm_min -= count;
+  return putTM(tm, ms);
 
 }
 
@@ -628,8 +628,8 @@ int64_t Date::addSecond(int64_t t, int count) {
 
   int ms;
   auto tm = getTM(t, &ms);
-  tm.tm_sec += count;
-  return putTM(&tm, &ms);
+  tm->tm_sec += count;
+  return putTM(tm, ms);
 
 }
 
@@ -637,8 +637,8 @@ int64_t Date::prevSecond(int64_t t, int count) {
 
   int ms;
   auto tm = getTM(t, &ms);
-  tm.tm_sec -= count;
-  return putTM(&tm, &ms);
+  tm->tm_sec -= count;
+  return putTM(tm, ms);
 
 }
 
@@ -647,7 +647,7 @@ int64_t Date::addMS(int64_t t, int count) {
   int ms;
   auto tm = getTM(t, &ms);
   ms += count;
-  return putTM(&tm, &ms);
+  return putTM(tm, ms);
 
 }
 
