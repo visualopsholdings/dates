@@ -462,11 +462,16 @@ int64_t Date::prevCentury(int64_t t, int count) {
   time_t tnum = t / 1000;
   auto ms = t - (tnum * 1000);
   auto tp = system_clock::from_time_t(tnum);
-  sys_days d = floor<days>(tp);
+  auto d   = floor<days>(tp);
+  auto tod = tp - d;                      // time of day within the day
+
   year_month_day ymd{d};
   ymd -= years{100 * count};
-  tp = sys_days{ymd} + (tp - d);
-  t = system_clock::to_time_t(tp);
+  if (!ymd.ok()) {
+    ymd = ymd.year() / ymd.month() / last; // Feb 29 -> Feb 28
+  }
+
+  t = system_clock::to_time_t(sys_days{ymd} + tod);
   t *= 1000;
   
   return t;
