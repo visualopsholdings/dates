@@ -19,6 +19,7 @@
 #include <cstdlib>
 
 using namespace std;
+using namespace std::chrono;
 
 #define TIME_FORMAT "%Y-%m-%dT%H:%M:%S"
 #define RUBY_TIME_FORMAT "%Y-%m-%d %H:%M:%S"
@@ -458,10 +459,17 @@ int64_t Date::addCentury(int64_t t, int count) {
 
 int64_t Date::prevCentury(int64_t t, int count) {
 
-  int ms;
-  auto tm = getTM(t, &ms);
-  tm->tm_year -= 100 * count;
-  return putTM(tm, ms);
+  time_t tnum = t / 1000;
+  auto ms = t - (tnum * 1000);
+  auto tp = system_clock::from_time_t(tnum);
+  sys_days d = floor<days>(tp);
+  year_month_day ymd{d};
+  ymd -= years{100 * count};
+  tp = sys_days{ymd} + (tp - d);
+  t = system_clock::to_time_t(tp);
+  t *= 1000;
+  
+  return t;
   
 }
 
