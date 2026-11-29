@@ -54,7 +54,7 @@ string Date::getFutureTime(int64_t now, int hours) {
 
   auto tp = chrono::system_clock::from_time_t(tnum);
   auto hrs = chrono::hours(hours);
-  long t = chrono::system_clock::to_time_t(tp + hrs);
+  int64_t t = chrono::system_clock::to_time_t(tp + hrs);
   
   t *= 1000;
 
