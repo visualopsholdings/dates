@@ -26,3 +26,19 @@ include_directories(${dates_SOURCE_DIR}/include)
 ```
 
 Then use "DatesLib" in your target libraries.
+
+# Windows
+
+powershell
+
+```
+git clone https://github.com/microsoft/vcpkg C:\vcpkg
+C:\vcpkg\bootstrap-vcpkg.bat
+setx VCPKG_ROOT C:\vcpkg
+```
+
+To build:
+
+```
+cmake -S . -B build -DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake
+```
