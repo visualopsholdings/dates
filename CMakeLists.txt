@@ -15,6 +15,10 @@ if(NOT DEFINED CMAKE_TOOLCHAIN_FILE AND DEFINED ENV{VCPKG_ROOT})
   set(CMAKE_TOOLCHAIN_FILE "$ENV{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake"
       CACHE STRING "vcpkg toolchain file")
 endif()
+if(NOT DEFINED VCPKG_INSTALLED_DIR AND DEFINED ENV{VCPKG_ROOT})
+  set(VCPKG_INSTALLED_DIR "/vcpkg-shared-installed"
+      CACHE STRING "vcpkg install dir")
+endif()
 
 cmake_policy(SET CMP0167 NEW) # Boost
 cmake_policy(SET CMP0169 OLD) # FetchContent

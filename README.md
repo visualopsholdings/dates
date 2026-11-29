@@ -8,7 +8,6 @@ Library dealing with dates in UTC and 64 bit integer format.
 cmake -S . -B build
 cmake --build build
 ctest -- test-dir build
-make test
 ```
 
 In your CMakeLists.txt you can use like this
