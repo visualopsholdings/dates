@@ -1,0 +1,12 @@
+{
+  "dependencies": [
+    "boost"
+  ],
+  "builtin-baseline": "ba33ef1a2fb3c6519e819cd767bb8fd1677f1323",
+  "overrides": [
+    {
+      "name": "boost",
+      "version": "1.90.0"
+    }
+  ]
+}
