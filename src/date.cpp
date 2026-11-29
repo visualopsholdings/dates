@@ -470,8 +470,9 @@ int64_t Date::prevCentury(int64_t t, int count) {
   if (!ymd.ok()) {
     ymd = ymd.year() / ymd.month() / last; // Feb 29 -> Feb 28
   }
-
-  t = system_clock::to_time_t(sys_days{ymd} + tod);
+  auto full = sys_days{ymd} + tod;
+  
+  t = system_clock::to_time_t(full);
   t *= 1000;
   
   return t;
