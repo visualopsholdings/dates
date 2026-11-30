@@ -84,7 +84,7 @@ int64_t Date::putTM(tm *tm, int64_t ms) {
 
 }
 
-string Date::toISODate(tm *tm, int ms) const {
+string Date::toISODate(tm *tm, int64_t ms) const {
 
 //   L_TRACE("tm_sec " << tm.tm_sec);
 //   L_TRACE("tm_min " << tm.tm_min);

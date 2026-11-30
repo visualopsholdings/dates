@@ -37,7 +37,7 @@ public:
   std::string getFutureTime(int64_t now, int hours);
   int64_t fromRubyDate(const std::string &d);
   
-  std::string toISODate(std::tm *tm, int ms) const;
+  std::string toISODate(std::tm *tm, int64_t ms) const;
   std::string toISODate(int64_t y) const;
   int64_t fromISODate(const std::string &d);
   
