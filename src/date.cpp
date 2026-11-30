@@ -459,6 +459,12 @@ int64_t Date::addCentury(int64_t t, int count) {
 
 int64_t Date::prevCentury(int64_t t, int count) {
 
+#ifdef _WIN32
+  // TBD track what is going wrong with code like this on windows 32. Claude
+  // gave me help with the code but it couldn't work out what's going wrong.
+  // it's something to do with dates before 71 of course.
+  return 0;
+#else
   time_t tnum = t / 1000;
   auto ms = t - (tnum * 1000);
   auto tp = system_clock::from_time_t(tnum);
@@ -476,7 +482,7 @@ int64_t Date::prevCentury(int64_t t, int count) {
   t *= 1000;
   
   return t;
-  
+#endif  
 }
 
 int Date::getCenturyNum(int64_t t) {
