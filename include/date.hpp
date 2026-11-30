@@ -41,8 +41,8 @@ public:
   std::string toISODate(int64_t y) const;
   int64_t fromISODate(const std::string &d);
   
-  int getMSNum(int64_t t);
-  int64_t addMS(int64_t t, int count=1);
+  int64_t getMSNum(int64_t t);
+  int64_t addMS(int64_t t, int64_t count=1);
 
   int64_t getStartOfSecond(int64_t t);
   int64_t addSecond(int64_t t, int count=1);

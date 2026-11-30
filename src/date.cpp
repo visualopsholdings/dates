@@ -262,7 +262,7 @@ int64_t Date::getStartOfSecond(int64_t t) {
   
 }
 
-int Date::getMSNum(int64_t t) {
+int64_t Date::getMSNum(int64_t t) {
 
   time_t tnum = t / 1000;
   return t - (tnum * 1000);
@@ -662,7 +662,7 @@ int64_t Date::prevSecond(int64_t t, int count) {
 
 }
 
-int64_t Date::addMS(int64_t t, int count) {
+int64_t Date::addMS(int64_t t, int64_t count) {
 
   int64_t ms;
   auto tm = getTM(t, &ms);
