@@ -227,10 +227,11 @@ BOOST_AUTO_TEST_CASE( addCentury )
 BOOST_AUTO_TEST_CASE( prevCentury )
 {
   cout << "=== prevCentury ===" << endl;
+  auto prev = Date(true).prevCentury(Date(true).fromISODate("2022-04-01T00:00:00.0+00:00"));
 #ifdef _WIN32
-  BOOST_CHECK_EQUAL(Date(true).toISODate(Date(true).prevCentury(Date(true)), 0);
+  BOOST_CHECK_EQUAL(prev, 0);
 #else  
-  BOOST_CHECK_EQUAL(Date(true).toISODate(Date(true).prevCentury(Date(true).fromISODate("2022-04-01T00:00:00.0+00:00"))), "1922-04-01T00:00:00.0+00:00");
+  BOOST_CHECK_EQUAL(Date(true).toISODate(prev), "1922-04-01T00:00:00.0+00:00");
 #endif  
 }
 

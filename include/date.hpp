@@ -97,8 +97,8 @@ public:
 private:
   bool _gm;
   
-  std::tm *getTM(int64_t t, int *ms=nullptr) const;
-  int64_t putTM(std::tm *tm, int ms);
+  std::tm *getTM(int64_t t, int64_t *ms=nullptr) const;
+  int64_t putTM(std::tm *tm, int64_t ms);
     
 };
 
