@@ -28,7 +28,7 @@ path TestUtils::testFiles(const string &depsrc) {
   auto twoup = current_path().parent_path().parent_path();
   // Running from CTest put's you in the build/toolpath dir.
   auto t = twoup / "test";
-  if (exists(t) {
+  if (exists(t)) {
     return t;
   }
   // Running interactively will put you in the build/toolpath/Debug dir
