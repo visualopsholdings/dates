@@ -11,13 +11,14 @@
 
 #include "testutils.hpp"
 
+using namespace std;
 using namespace std::filesystem;
   
 namespace vops {
 
-path TestUtils::testFiles() {
+path TestUtils::testFiles(const string &depsrc) {
 
-  path path = current_path().parent_path() / "dict-src" / "test";
+  path path = current_path().parent_path() / depsrc / "test";
   if (exists(path)) {
     return path;
   }

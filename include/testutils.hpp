@@ -15,6 +15,7 @@
 #define H_testutils
 
 #include <filesystem>
+#include <string>
 
 namespace vops {
 
@@ -22,8 +23,9 @@ class TestUtils {
 
 public:
   
-  static std::filesystem::path testFiles();
+  static std::filesystem::path testFiles(const std::string &depsrc);
     // return the location of test files on the dev system.
+    // depsrc is the place where the source dep is like "dates-src"
     
 };
 
