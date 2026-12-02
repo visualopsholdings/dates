@@ -39,3 +39,13 @@ You will also need to do this in Powershell:
 ```
 [System.Environment]::SetEnvironmentVariable("VCPKG_ROOT", "C:\vcpkg", "User")
 ```
+
+## License
+
+Dates is licensed under [version 3 of the GNU General Public License] contained in LICENSE.
+
+## Change Log
+
+### 2-Dec-2026
+
+- Windows build support.
