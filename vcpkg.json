@@ -1,6 +1,18 @@
 {
   "dependencies": [
-    "boost"
+    "boost-program-options",
+    "boost-filesystem",
+    "boost-regex",
+    "boost-serialization",
+    "boost-system",
+    "boost-thread",
+    "boost-chrono",
+    "boost-date-time",
+    "boost-atomic",
+    "boost-log",
+    "boost-log_setup",
+    "boost-json",
+    "boost-url"
   ],
   "builtin-baseline": "ba33ef1a2fb3c6519e819cd767bb8fd1677f1323",
   "overrides": [
