@@ -151,7 +151,7 @@ int64_t Date::fromISODate(const string &d) {
 //  L_TRACE("after TZ: " << rest);
   
   // if there is a DOT, find the Z or + for the milliseconds.
-  long ms = 0;
+  int64_t ms = 0;
   auto dot = rest.rfind(".");
   if (dot != string::npos) {
     string rem = rest.substr(dot+1);
@@ -225,9 +225,9 @@ int64_t Date::fromRubyDate(const string &d) {
     return 0;
   }
 
-  long hrs = atol(rem.substr(1).c_str()) / 100;
+  int64_t hrs = atol(rem.substr(1).c_str()) / 100;
 //  L_TRACE(hrs);
-  long offs = hrs * 60 * 60;
+  int64_t offs = hrs * 60 * 60;
   if (rem[0] == '-') {
     offs *= -1;
   }
