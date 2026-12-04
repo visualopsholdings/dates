@@ -28,6 +28,7 @@ public:
   static std::string stringBefore(const std::string &s, char token);
   static std::string stringAfter(const std::string &s, char token);
   static std::string trim(const std::string& str);
+  static bool extractAfter(const std::string &text, const std::string &prefix, std::string *value);
 
 };
 

@@ -95,24 +95,18 @@ std::string StringUtils::stringAfter(const std::string &s, char token) {
   return r::to<std::string>(*i);
 }
 
-// SDL_Color StringUtils::hexToSDLColor(const std::string& hex, Uint8 alpha) {
-// 
-//   std::string h = hex;
-//   
-//   if (!h.empty() && h[0] == '#') {
-//       h = h.substr(1);
-//   }
-//   
-//   uint32_t value = static_cast<uint32_t>(std::strtoul(h.c_str(), nullptr, 16));
-// 
-//   SDL_Color color;
-//   color.r = (value >> 16) & 0xFF;
-//   color.g = (value >> 8) & 0xFF;
-//   color.b = value & 0xFF;
-//   color.a = alpha;
-// 
-//   return color;
-//   
-// }
+bool StringUtils::extractAfter(const std::string &text, const std::string &prefix, std::string *value) {
+
+    std::istringstream in(text);
+    std::string line;
+    while (std::getline(in, line)) {
+        line = StringUtils::trim(line);
+        if (line.compare(0, prefix.size(), prefix) == 0) {
+            *value = StringUtils::trim(line.substr(prefix.size()));
+            return true;
+        }
+    }
+    return false;
+}
 
 } // vops

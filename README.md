@@ -49,3 +49,9 @@ Dates is licensed under [version 3 of the GNU General Public License] contained 
 ### 2-Dec-2026
 
 - Windows build support.
+
+### 4-Dec-2026
+
+- Add extractAfter.
+
+

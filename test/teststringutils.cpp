@@ -40,3 +40,26 @@ BOOST_AUTO_TEST_CASE( splitVector )
   BOOST_CHECK_EQUAL(v[2], "bbb");
   
 }
+
+BOOST_AUTO_TEST_CASE( extractAfter )
+{
+  cout << "=== extractAfter ===" << endl;
+  
+  auto text = R"(
+Some text before
+
+----
+Host: somehost.xxxx
+Public Key: some key
+----
+And some text after
+)";
+
+  string host, key;
+  BOOST_CHECK(StringUtils::extractAfter(text, "Host:", &host));
+  BOOST_CHECK(StringUtils::extractAfter(text, "Public Key:", &key));
+  BOOST_CHECK_EQUAL(host, "somehost.xxxx");
+  BOOST_CHECK_EQUAL(key, "some key");
+  
+}
+
