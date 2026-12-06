@@ -42,7 +42,7 @@ void Log::config(const string &name, const string &level) {
         %  boost::log::expressions::format_date_time<boost::posix_time::ptime>("TimeStamp", "%Y-%m-%d %H:%M:%S.%f") 
         %  boost::log::expressions::attr< boost::log::trivial::severity_level>("Severity")
         %  boost::log::expressions::smessage
-        %  "\r\n";
+        %  "xxxx\r\n";
   boost::log::add_common_attributes();
   boost::log::add_console_log(clog, boost::log::keywords::auto_flush = true)->set_formatter(logFmt);
 
