@@ -44,8 +44,7 @@ void Log::config(const string &name, const string &level) {
         %  boost::log::expressions::smessage
         %  boost::log::expressions::auto_newline;
   boost::log::add_common_attributes();
-  boost::log::add_console_log(clog,
-     boost::log::keywords::auto_newline_mode = boost::log::sinks::always_insert)->set_formatter(logFmt);
+  boost::log::add_console_log(clog, boost::log::keywords::auto_flush = true)->set_formatter(logFmt);
 
 }
 
