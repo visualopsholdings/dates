@@ -22,12 +22,14 @@
     {
       "name": "msvc-1451-debug",
       "configurePreset": "msvc-1451",
-      "configuration": "Debug"
+      "configuration": "Debug",
+      "jobs":  4
     },
     {
       "name": "msvc-1451-release",
       "configurePreset": "msvc-1451",
-      "configuration": "Release"
+      "configuration": "Release",
+      "jobs": 4
     }
   ],
   "testPresets": [
