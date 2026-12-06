@@ -38,7 +38,7 @@ void Log::config(const string &name, const string &level) {
   }
 
   boost::log::formatter logFmt =
-         boost::log::expressions::format("%1%\t" + name + " [%2%]\t%3%\r\n")
+         boost::log::expressions::format("%1%\t" + name + " [%2%]\t%3%\n\r")
         %  boost::log::expressions::format_date_time<boost::posix_time::ptime>("TimeStamp", "%Y-%m-%d %H:%M:%S.%f") 
         %  boost::log::expressions::attr< boost::log::trivial::severity_level>("Severity")
         %  boost::log::expressions::smessage;
