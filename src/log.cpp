@@ -17,6 +17,7 @@
 #include <boost/log/support/date_time.hpp>
 #include <boost/log/utility/setup/console.hpp>
 #include <boost/log/utility/setup/common_attributes.hpp>
+#include <boost/log/sinks/auto_newline_mode.hpp>
 
 using namespace std;
 using namespace vops;
@@ -43,7 +44,8 @@ void Log::config(const string &name, const string &level) {
         %  boost::log::expressions::smessage
         %  boost::log::expressions::auto_newline;
   boost::log::add_common_attributes();
-  boost::log::add_console_log(clog)->set_formatter(logFmt);
+  boost::log::add_console_log(clog,
+     boost::log::keywords::auto_newline_mode = boost::log::sinks::always_insert)->set_formatter(logFmt);
 
 }
 
