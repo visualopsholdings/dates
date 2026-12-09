@@ -29,6 +29,7 @@ public:
   static std::string stringAfter(const std::string &s, char token);
   static std::string trim(const std::string& str);
   static bool extractAfter(const std::string &text, const std::string &prefix, std::string *value);
+  static std::string join(const std::vector<std::string> &words, const std::string &sep);
 
 };
 

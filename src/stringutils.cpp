@@ -14,6 +14,7 @@
 #include "log.hpp"
 
 #include <iostream>
+#include <numeric>
 
 #if TARGET_OS_OSX || _WIN32
 #include <ranges>
@@ -107,6 +108,15 @@ bool StringUtils::extractAfter(const std::string &text, const std::string &prefi
         }
     }
     return false;
+}
+
+std::string StringUtils::join(const std::vector<std::string> &words, const std::string &sep) {
+
+  return std::accumulate(next(words.begin()), words.end(), *words.begin(), 
+    [sep](const std::string &t, const std::string &c) {
+      return t + sep + c;
+    });
+    
 }
 
 } // vops
