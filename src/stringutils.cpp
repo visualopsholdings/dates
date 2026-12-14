@@ -32,7 +32,7 @@ std::string StringUtils::trim(const std::string& str) {
   const std::string whitespace = " \t\n\r\f\v";
   const auto start = str.find_first_not_of(whitespace);
   if (start == std::string::npos) {
-    return ""; // String is all whitespace
+    return ""; // string is all white space
   }
   
   const auto end = str.find_last_not_of(whitespace);
