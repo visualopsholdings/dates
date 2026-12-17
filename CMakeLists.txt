@@ -53,6 +53,8 @@ target_link_libraries(DatesLib ${BOOSTLIBS})
 
 # Tests
 
+if(NOT IOS)
+
 add_executable(TestDate test/testdate.cpp)
  target_link_libraries(TestDate DatesLib ${Boost_UNIT_TEST_FRAMEWORK_LIBRARY} ${BOOSTLIBS})
   
@@ -62,3 +64,5 @@ add_executable(TestStringUtils test/teststringutils.cpp src/stringutils.cpp)
   target_link_libraries(TestStringUtils ${Boost_UNIT_TEST_FRAMEWORK_LIBRARY} ${BOOSTLIBS})
 
 add_test(TestStringUtils TestStringUtils)
+
+endif()
