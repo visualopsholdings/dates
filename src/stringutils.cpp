@@ -16,7 +16,7 @@
 #include <iostream>
 #include <numeric>
 
-#if TARGET_OS_OSX || _WIN32
+#if __APPLE__ || _WIN32
 #include <ranges>
 namespace r = std::ranges;
 #else
