@@ -27,7 +27,9 @@ set(USE_MONGO ON)
 
 project (dates)
   find_package(Boost 1.90.0 COMPONENTS unit_test_framework chrono thread log_setup log REQUIRED)
-  add_definitions(-DBOOST_ALL_DYN_LINK) 
+if(NOT IOS)
+  add_definitions(-DBOOST_ALL_DYN_LINK)
+endif()
   enable_testing()
   
 set(CMAKE_BUILD_TYPE Release)
