@@ -53,7 +53,8 @@ add_library(DatesLib STATIC
   src/date.cpp 
   src/stringutils.cpp 
   src/log.cpp
-  src/testutils.cpp)
+  src/testutils.cpp
+  src/sysutils.cpp)
 target_link_libraries(DatesLib ${BOOSTLIBS})
 
 # Tests
