@@ -147,12 +147,6 @@ std::string SysUtils::namify(const std::string &name) {
   
 }
 
-struct Line : std::string {
-  friend std::istream& operator>>(std::istream& is, Line& line) {
-    return getline(is, line);
-  }
-};
-
 int SysUtils::getSocketFDPort(int sockfd) {
 
 #ifdef _WIN32
@@ -172,6 +166,12 @@ int SysUtils::getSocketFDPort(int sockfd) {
 }
 
 #ifndef _WIN32
+struct Line : std::string {
+  friend std::istream& operator>>(std::istream& is, Line& line) {
+    return getline(is, line);
+  }
+};
+
 void SysUtils::makeProcessMap(std::map<std::string, int> *procs) {
 
   // get all the running processes
