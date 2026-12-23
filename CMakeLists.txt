@@ -71,4 +71,9 @@ add_executable(TestStringUtils test/teststringutils.cpp src/stringutils.cpp)
 
 add_test(TestStringUtils TestStringUtils)
 
+add_executable(TestSysUtils test/testsysutils.cpp src/sysutils.cpp src/stringutils.cpp)
+  target_link_libraries(TestSysUtils ${Boost_UNIT_TEST_FRAMEWORK_LIBRARY} ${BOOSTLIBS})
+
+add_test(TestSysUtils TestSysUtils)
+
 endif()
