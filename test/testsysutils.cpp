@@ -27,3 +27,15 @@ BOOST_AUTO_TEST_CASE( namify )
   
 }
 
+BOOST_AUTO_TEST_CASE( stitchBash )
+{
+  cout << "=== stitchBash ===" << endl;
+  
+  vector<string> cmds = { 
+    "echo line 1",
+    "false",
+    "echo line 3",
+    "echo line 4" };
+  SysUtils::systemRun(SysUtils::stitchBash(cmds), cout);  
+  
+}
