@@ -17,6 +17,7 @@
 #include <string>
 #include <optional>
 #include <map>
+#include <vector>
 
 namespace vops {
 
@@ -33,6 +34,8 @@ public:
   static void makeProcessMap(std::map<std::string, int> *procs);
   static void makeFDMap(std::map<int, int> *fds, int port);
 #endif
+  static std::string stitchBash(const std::vector<std::string> &lines);
+  static std::string expandVar(const std::string &name);
     
 };
 

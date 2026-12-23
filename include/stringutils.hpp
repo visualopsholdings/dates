@@ -16,6 +16,7 @@
 
 #include <string>
 #include <vector>
+#include <list>
 
 namespace vops {
 
@@ -30,6 +31,7 @@ public:
   static std::string trim(const std::string& str);
   static bool extractAfter(const std::string &text, const std::string &prefix, std::string *value);
   static std::string join(const std::vector<std::string> &words, const std::string &sep);
+  static std::string join(const std::list<std::string> &words, const std::string &sep);
 
 };
 

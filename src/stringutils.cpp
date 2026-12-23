@@ -119,4 +119,13 @@ std::string StringUtils::join(const std::vector<std::string> &words, const std::
     
 }
 
+std::string StringUtils::join(const std::list<std::string> &words, const std::string &sep) {
+
+  return accumulate(next(words.begin()), words.end(), *words.begin(), 
+    [sep](const std::string &t, const std::string &c) {
+      return t + sep + c;
+    });
+    
+}
+
 } // vops

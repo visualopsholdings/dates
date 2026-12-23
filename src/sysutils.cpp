@@ -29,6 +29,7 @@
 #include <sys/socket.h>
 #include <netinet/in.h>
 #include <arpa/inet.h>
+#include <wordexp.h>
 #endif
 
 #if __APPLE__ || _WIN32
@@ -58,6 +59,43 @@ void demangle(auto t) {
   free(demangled_name);      
 }
 #endif
+
+std::string SysUtils::stitchBash(const std::vector<std::string> &lines) {
+
+  std::string cmd;
+  int n = 0;
+  for (auto l: lines) {
+    if (!cmd.empty()) {
+      cmd += "\n";
+    }
+    cmd += "echo line " + std::to_string(n) + ":;" + l + " || exit 1;";
+    n++;
+  }
+  
+  return cmd;
+  
+}
+
+std::string SysUtils::expandVar(const std::string &name) {
+
+#ifdef _WIN32
+  char* buf = nullptr;
+  size_t len = 0;
+  if (_dupenv_s(&buf, &len, name.c_str()) != 0 || !buf) return name;
+  std::string s(buf);
+  free(buf);
+  return s;
+#else
+  wordexp_t p;
+  wordexp(name.c_str(), &p, 0);
+  std::stringstream ss;
+  char** w = p.we_wordv;
+  for (size_t i=0; i<p.we_wordc;i++ ) ss << w[i];
+  wordfree(&p);
+  return ss.str();
+#endif
+
+}
 
 std::string SysUtils::expandTilde(const std::string &path) {
 
