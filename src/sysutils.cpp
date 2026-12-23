@@ -17,6 +17,7 @@
 #include <numeric> // Required for std::accumulate
 #include <boost/log/trivial.hpp>
 #include <sstream>
+#include <iostream>
 #ifdef _WIN32
 #ifndef NOMINMAX
   #define NOMINMAX
@@ -95,6 +96,41 @@ std::optional<std::string> SysUtils::system(const std::string &cmd) {
   PCLOSE(pipe);
 
   return output.str();
+
+}
+
+void SysUtils::systemRun(std::optional<std::string> cmd, std::ostream& outfile, bool output) {
+
+  if (!cmd) {
+    return;
+  }
+  
+  outfile << "$ " << *cmd << std::endl;
+
+#ifdef _WIN32
+  const char *mode = "rt";   // text mode: converts \r\n to \n, like POSIX output
+#else
+  const char *mode = "r";
+#endif
+
+  FILE *pipe = POPEN(cmd->c_str(), mode);
+  if (!pipe) {
+    BOOST_LOG_TRIVIAL(error) << "Failed to run command " << *cmd;
+    return;
+  }
+  
+  char buffer[128];
+  while (fgets(buffer, sizeof(buffer), pipe) != nullptr) {
+    if (output) {
+      std::cout << buffer << std::flush;
+    }
+    else {
+      L_DEBUG(buffer);
+    }
+    outfile << buffer;
+  }
+  outfile << std::endl;
+  PCLOSE(pipe);
 
 }
 
