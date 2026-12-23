@@ -74,17 +74,21 @@ std::string SysUtils::expandTilde(const std::string &path) {
   
 }
 
-std::optional<std::string> SysUtils::system(const std::string &cmd) {
+std::optional<std::string> SysUtils::system(std::optional<std::string> cmd) {
 
+  if (!cmd) {
+    return std::nullopt;
+  }
+  
 #ifdef _WIN32
   const char *mode = "rt";   // text mode: converts \r\n to \n, like POSIX output
 #else
   const char *mode = "r";
 #endif
 
-  FILE *pipe = POPEN(cmd.c_str(), mode);
+  FILE *pipe = POPEN(cmd->c_str(), mode);
   if (!pipe) {
-    BOOST_LOG_TRIVIAL(error) << "Failed to run command " << cmd;
+    BOOST_LOG_TRIVIAL(error) << "Failed to run command " << *cmd;
     return std::nullopt;
   }
 
