@@ -59,7 +59,6 @@ namespace r = ranges;
 namespace vops {
 
 std::vector<std::string> loginEnvironment();
-std::string shellQuote(const std::string &s);
 int spawnAndRead(const std::vector<std::string> &args, char *const envp[], std::function<void (const char *s, size_t n)> output);
 
 #ifndef _WIN32
@@ -198,6 +197,19 @@ std::string SysUtils::namify(const std::string &name) {
   
 }
 
+// Wraps s in single quotes for /bin/sh, so paths with spaces or quotes survive.
+std::string SysUtils::shellQuote(const std::string &s) {
+  std::string q = "'";
+  for (char c: s) {
+    if (c == '\'') {
+      q += "'\\''";
+    } else {
+      q += c;
+    }
+  }
+  return q + "'";
+}
+
 int SysUtils::getSocketFDPort(int sockfd) {
 
 #ifdef _WIN32
@@ -276,19 +288,6 @@ void SysUtils::makeFDMap(std::map<int, int> *fds, int port) {
 //     L_DEBUG(get<0>(e) << " " << get<1>(e));
 //   }
 
-}
-
-// Wraps s in single quotes for /bin/sh, so paths with spaces or quotes survive.
-std::string shellQuote(const std::string &s) {
-  std::string q = "'";
-  for (char c: s) {
-    if (c == '\'') {
-      q += "'\\''";
-    } else {
-      q += c;
-    }
-  }
-  return q + "'";
 }
 
 // The user's login shell, from the user database: an app started from the Finder
