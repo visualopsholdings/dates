@@ -14,10 +14,16 @@
 
 #include "log.hpp"
 
+
 #include <numeric> // Required for std::accumulate
 #include <boost/log/trivial.hpp>
 #include <sstream>
 #include <iostream>
+
+#ifdef __APPLE__
+  #include <TargetConditionals.h>
+#endif
+
 #ifdef _WIN32
 #ifndef NOMINMAX
   #define NOMINMAX
@@ -29,7 +35,9 @@
 #include <sys/socket.h>
 #include <netinet/in.h>
 #include <arpa/inet.h>
-#include <wordexp.h>
+  #if !TARGET_OS_IOS
+    #include <wordexp.h>
+  #endif
 #endif
 
 #if __APPLE__ || _WIN32
@@ -86,6 +94,7 @@ std::string SysUtils::expandVar(const std::string &name) {
   free(buf);
   return s;
 #else
+#if !TARGET_OS_IOS
   wordexp_t p;
   wordexp(name.c_str(), &p, 0);
   std::stringstream ss;
@@ -93,6 +102,7 @@ std::string SysUtils::expandVar(const std::string &name) {
   for (size_t i=0; i<p.we_wordc;i++ ) ss << w[i];
   wordfree(&p);
   return ss.str();
+#endif
 #endif
 
 }
