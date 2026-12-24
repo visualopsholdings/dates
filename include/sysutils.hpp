@@ -18,6 +18,7 @@
 #include <optional>
 #include <map>
 #include <vector>
+#include <functional>
 
 namespace vops {
 
@@ -26,6 +27,7 @@ class SysUtils {
 public:
   
   static std::string expandTilde(const std::string &path);
+  static bool systemCall(const std::string &cmd, std::function<void (const char *buf, size_t size)> output);
   static std::optional<std::string> system(std::optional<std::string> cmd);
   static void systemRun(std::optional<std::string> cmd, std::ostream& outfile, bool output=false);
   static std::string namify(const std::string &cmd);
