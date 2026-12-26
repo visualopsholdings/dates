@@ -157,7 +157,7 @@ std::optional<std::string> SysUtils::system(std::optional<std::string> cmd) {
   }
   
   std::ostringstream ss;
-  if (!systemCall(*cmd, [&ss](auto s, auto _) { ss << s; })) {
+  if (!systemCall(*cmd, [&ss](auto s, auto l) { ss << std::string(s, l); })) {
     return std::nullopt;
   }
 
@@ -173,14 +173,15 @@ void SysUtils::systemRun(std::optional<std::string> cmd, std::ostream& outfile, 
   
   outfile << "$ " << *cmd << std::endl;
 
-  if (!systemCall(*cmd, [&outfile, output](auto s, auto _) { 
+  if (!systemCall(*cmd, [&outfile, output](auto s, auto l) {
+    auto str = std::string(s, l);
     if (output) {
-      std::cout << s << std::flush;
+      std::cout << str << std::flush;
     }
     else {
-      L_DEBUG(s);
+      L_DEBUG(str);
     }
-    outfile << s;
+    outfile << str;
   })) {
     return;
   }
@@ -237,6 +238,7 @@ struct Line : std::string {
 
 void SysUtils::makeProcessMap(std::map<std::string, int> *procs) {
 
+//  L_DEBUG("makeProcessMap");
   // get all the running processes
   // ps -ef | grep "build/nodes --tag=" | grep -v grep | awk '{print $2, $9}'
   
@@ -250,6 +252,7 @@ void SysUtils::makeProcessMap(std::map<std::string, int> *procs) {
     transform(std::istream_iterator<Line>(input), std::istream_iterator<Line>(), inserter(*procs, procs->end()), [](auto e) {
       std::string procid;
       std::string tag;
+//      L_DEBUG(e);
       StringUtils::splitString(e, ' ', &procid, &tag);
       std::string name = StringUtils::stringAfter(tag, '=');
       return std::make_pair(name, stol(procid));
